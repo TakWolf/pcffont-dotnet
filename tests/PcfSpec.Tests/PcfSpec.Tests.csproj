@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
+        <OutputType>Exe</OutputType>
         <IsTestProject>true</IsTestProject>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     </PropertyGroup>
@@ -8,10 +9,7 @@
         <ProjectReference Include="../../src/PcfSpec/PcfSpec.csproj" />
         <PackageReference Include="BdfFont" />
         <PackageReference Include="FreeTypeSharp" />
-        <PackageReference Include="coverlet.collector" />
-        <PackageReference Include="Microsoft.NET.Test.Sdk" />
         <PackageReference Include="xunit.v3" />
-        <PackageReference Include="xunit.runner.visualstudio" />
         <PackageReference Include="Xunit.Combinatorial" />
     </ItemGroup>
 
@@ -20,7 +18,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="../../assets/**" LinkBase="assets" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 </Project>
