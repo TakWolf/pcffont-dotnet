@@ -9,503 +9,506 @@ namespace PcfSpec.Utils;
 
 internal static class StreamExtensions
 {
-    public static byte[] ReadBytes(this Stream stream, int size, bool throwOnEndOfStream = true)
+    extension(Stream stream)
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(size);
-        if (size == 0)
+        public byte[] ReadBytes(int size, bool throwOnEndOfStream = true)
         {
-            return [];
-        }
-
-        var buffer = new byte[size];
-        var numRead = stream.ReadAtLeast(buffer, size, throwOnEndOfStream);
-        if (numRead != size)
-        {
-            var newBuffer = new byte[numRead];
-            Buffer.BlockCopy(buffer, 0, newBuffer, 0, numRead);
-            buffer = newBuffer;
-        }
-        return buffer;
-    }
-
-    public static byte ReadUInt8(this Stream stream)
-    {
-        var b = stream.ReadByte();
-        if (b == -1)
-        {
-            throw new EndOfStreamException("Unable to read beyond the end of the stream.");
-        }
-        return (byte)b;
-    }
-
-    public static byte[] ReadUInt8Array(this Stream stream, int count)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(count);
-        if (count == 0)
-        {
-            return [];
-        }
-
-        var values = new byte[count];
-        stream.ReadExactly(values);
-        return values;
-    }
-
-    public static sbyte ReadInt8(this Stream stream)
-    {
-        var b = stream.ReadByte();
-        if (b == -1)
-        {
-            throw new EndOfStreamException("Unable to read beyond the end of the stream.");
-        }
-        return (sbyte)b;
-    }
-
-    public static sbyte[] ReadInt8Array(this Stream stream, int count)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(count);
-        if (count == 0)
-        {
-            return [];
-        }
-
-        var values = new sbyte[count];
-        stream.ReadExactly(MemoryMarshal.AsBytes(values.AsSpan()));
-        return values;
-    }
-
-    public static ushort ReadUInt16(this Stream stream, bool msByteFirst = false)
-    {
-        Span<byte> span = stackalloc byte[2];
-        stream.ReadExactly(span);
-        return msByteFirst ? BinaryPrimitives.ReadUInt16BigEndian(span) : BinaryPrimitives.ReadUInt16LittleEndian(span);
-    }
-
-    public static ushort[] ReadUInt16Array(this Stream stream, int count, bool msByteFirst = false)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(count);
-        if (count == 0)
-        {
-            return [];
-        }
-
-        var values = new ushort[count];
-        var target = values.AsSpan();
-        stream.ReadExactly(MemoryMarshal.AsBytes(target));
-        if (msByteFirst != !BitConverter.IsLittleEndian)
-        {
-            for (var i = 0; i < target.Length; i++)
+            ArgumentOutOfRangeException.ThrowIfNegative(size);
+            if (size == 0)
             {
-                target[i] = BinaryPrimitives.ReverseEndianness(target[i]);
+                return [];
             }
-        }
-        return values;
-    }
 
-    public static short ReadInt16(this Stream stream, bool msByteFirst = false)
-    {
-        Span<byte> span = stackalloc byte[2];
-        stream.ReadExactly(span);
-        return msByteFirst ? BinaryPrimitives.ReadInt16BigEndian(span) : BinaryPrimitives.ReadInt16LittleEndian(span);
-    }
-
-    public static short[] ReadInt16Array(this Stream stream, int count, bool msByteFirst = false)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(count);
-        if (count == 0)
-        {
-            return [];
-        }
-
-        var values = new short[count];
-        var target = values.AsSpan();
-        stream.ReadExactly(MemoryMarshal.AsBytes(target));
-        if (msByteFirst != !BitConverter.IsLittleEndian)
-        {
-            for (var i = 0; i < target.Length; i++)
+            var buffer = new byte[size];
+            var numRead = stream.ReadAtLeast(buffer, size, throwOnEndOfStream);
+            if (numRead != size)
             {
-                target[i] = BinaryPrimitives.ReverseEndianness(target[i]);
+                var newBuffer = new byte[numRead];
+                Buffer.BlockCopy(buffer, 0, newBuffer, 0, numRead);
+                buffer = newBuffer;
             }
-        }
-        return values;
-    }
-
-    public static uint ReadUInt32(this Stream stream, bool msByteFirst = false)
-    {
-        Span<byte> span = stackalloc byte[4];
-        stream.ReadExactly(span);
-        return msByteFirst ? BinaryPrimitives.ReadUInt32BigEndian(span) : BinaryPrimitives.ReadUInt32LittleEndian(span);
-    }
-
-    public static uint[] ReadUInt32Array(this Stream stream, int count, bool msByteFirst = false)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(count);
-        if (count == 0)
-        {
-            return [];
+            return buffer;
         }
 
-        var values = new uint[count];
-        var target = values.AsSpan();
-        stream.ReadExactly(MemoryMarshal.AsBytes(target));
-        if (msByteFirst != !BitConverter.IsLittleEndian)
+        public byte ReadUInt8()
         {
-            for (var i = 0; i < target.Length; i++)
+            var b = stream.ReadByte();
+            if (b == -1)
             {
-                target[i] = BinaryPrimitives.ReverseEndianness(target[i]);
+                throw new EndOfStreamException("Unable to read beyond the end of the stream.");
             }
-        }
-        return values;
-    }
-
-    public static int ReadInt32(this Stream stream, bool msByteFirst = false)
-    {
-        Span<byte> span = stackalloc byte[4];
-        stream.ReadExactly(span);
-        return msByteFirst ? BinaryPrimitives.ReadInt32BigEndian(span) : BinaryPrimitives.ReadInt32LittleEndian(span);
-    }
-
-    public static int[] ReadInt32Array(this Stream stream, int count, bool msByteFirst = false)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(count);
-        if (count == 0)
-        {
-            return [];
+            return (byte)b;
         }
 
-        var values = new int[count];
-        var target = values.AsSpan();
-        stream.ReadExactly(MemoryMarshal.AsBytes(target));
-        if (msByteFirst != !BitConverter.IsLittleEndian)
+        public byte[] ReadUInt8Array(int count)
         {
-            for (var i = 0; i < target.Length; i++)
+            ArgumentOutOfRangeException.ThrowIfNegative(count);
+            if (count == 0)
             {
-                target[i] = BinaryPrimitives.ReverseEndianness(target[i]);
+                return [];
             }
-        }
-        return values;
-    }
 
-    public static string ReadString(this Stream stream)
-    {
-        var buffer = ArrayPool<byte>.Shared.Rent(256);
-        try
+            var values = new byte[count];
+            stream.ReadExactly(values);
+            return values;
+        }
+
+        public sbyte ReadInt8()
         {
-            var size = 0;
-            while (true)
+            var b = stream.ReadByte();
+            if (b == -1)
             {
-                var b = stream.ReadUInt8();
-                if (b == 0)
+                throw new EndOfStreamException("Unable to read beyond the end of the stream.");
+            }
+            return (sbyte)b;
+        }
+
+        public sbyte[] ReadInt8Array(int count)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(count);
+            if (count == 0)
+            {
+                return [];
+            }
+
+            var values = new sbyte[count];
+            stream.ReadExactly(MemoryMarshal.AsBytes(values.AsSpan()));
+            return values;
+        }
+
+        public ushort ReadUInt16(bool msByteFirst = false)
+        {
+            Span<byte> span = stackalloc byte[2];
+            stream.ReadExactly(span);
+            return msByteFirst ? BinaryPrimitives.ReadUInt16BigEndian(span) : BinaryPrimitives.ReadUInt16LittleEndian(span);
+        }
+
+        public ushort[] ReadUInt16Array(int count, bool msByteFirst = false)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(count);
+            if (count == 0)
+            {
+                return [];
+            }
+
+            var values = new ushort[count];
+            var target = values.AsSpan();
+            stream.ReadExactly(MemoryMarshal.AsBytes(target));
+            if (msByteFirst != !BitConverter.IsLittleEndian)
+            {
+                for (var i = 0; i < target.Length; i++)
                 {
-                    break;
+                    target[i] = BinaryPrimitives.ReverseEndianness(target[i]);
                 }
+            }
+            return values;
+        }
 
-                if (size == buffer.Length)
+        public short ReadInt16(bool msByteFirst = false)
+        {
+            Span<byte> span = stackalloc byte[2];
+            stream.ReadExactly(span);
+            return msByteFirst ? BinaryPrimitives.ReadInt16BigEndian(span) : BinaryPrimitives.ReadInt16LittleEndian(span);
+        }
+
+        public short[] ReadInt16Array(int count, bool msByteFirst = false)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(count);
+            if (count == 0)
+            {
+                return [];
+            }
+
+            var values = new short[count];
+            var target = values.AsSpan();
+            stream.ReadExactly(MemoryMarshal.AsBytes(target));
+            if (msByteFirst != !BitConverter.IsLittleEndian)
+            {
+                for (var i = 0; i < target.Length; i++)
                 {
-                    var newBuffer = ArrayPool<byte>.Shared.Rent(size * 2);
-                    Buffer.BlockCopy(buffer, 0, newBuffer, 0, size);
-                    ArrayPool<byte>.Shared.Return(buffer);
-                    buffer = newBuffer;
+                    target[i] = BinaryPrimitives.ReverseEndianness(target[i]);
                 }
-
-                buffer[size] = b;
-                size += 1;
             }
-            return Encoding.UTF8.GetString(buffer, 0, size);
-        }
-        finally
-        {
-            ArrayPool<byte>.Shared.Return(buffer);
-        }
-    }
-
-    public static bool ReadBool(this Stream stream) => stream.ReadUInt8() != 0;
-
-    public static int WriteBytes(this Stream stream, ReadOnlySpan<byte> buffer)
-    {
-        if (buffer.IsEmpty)
-        {
-            return 0;
+            return values;
         }
 
-        stream.Write(buffer);
-        return buffer.Length;
-    }
-
-    public static int WriteUInt8(this Stream stream, byte value)
-    {
-        stream.WriteByte(value);
-        return 1;
-    }
-
-    public static int WriteUInt8Array(this Stream stream, ReadOnlySpan<byte> values)
-    {
-        if (values.Length == 0)
+        public uint ReadUInt32(bool msByteFirst = false)
         {
-            return 0;
+            Span<byte> span = stackalloc byte[4];
+            stream.ReadExactly(span);
+            return msByteFirst ? BinaryPrimitives.ReadUInt32BigEndian(span) : BinaryPrimitives.ReadUInt32LittleEndian(span);
         }
 
-        stream.Write(values);
-        return values.Length;
-    }
-
-    public static int WriteInt8(this Stream stream, sbyte value)
-    {
-        stream.WriteByte((byte)value);
-        return 1;
-    }
-
-    public static int WriteInt8Array(this Stream stream, ReadOnlySpan<sbyte> values)
-    {
-        if (values.Length == 0)
+        public uint[] ReadUInt32Array(int count, bool msByteFirst = false)
         {
-            return 0;
-        }
-
-        stream.Write(MemoryMarshal.Cast<sbyte, byte>(values));
-        return values.Length;
-    }
-
-    public static int WriteUInt16(this Stream stream, ushort value, bool msByteFirst = false)
-    {
-        Span<byte> span = stackalloc byte[2];
-        if (msByteFirst)
-        {
-            BinaryPrimitives.WriteUInt16BigEndian(span, value);
-        }
-        else
-        {
-            BinaryPrimitives.WriteUInt16LittleEndian(span, value);
-        }
-        return stream.WriteBytes(span);
-    }
-
-    public static int WriteUInt16Array(this Stream stream, ReadOnlySpan<ushort> values, bool msByteFirst = false)
-    {
-        if (values.Length == 0)
-        {
-            return 0;
-        }
-
-        var size = values.Length * 2;
-
-        if (msByteFirst == !BitConverter.IsLittleEndian)
-        {
-            stream.Write(MemoryMarshal.Cast<ushort, byte>(values));
-            return size;
-        }
-
-        var buffer = ArrayPool<byte>.Shared.Rent(size);
-        try
-        {
-            var target = MemoryMarshal.Cast<byte, ushort>(buffer.AsSpan(0, size));
-            for (var i = 0; i < values.Length; i++)
+            ArgumentOutOfRangeException.ThrowIfNegative(count);
+            if (count == 0)
             {
-                target[i] = BinaryPrimitives.ReverseEndianness(values[i]);
+                return [];
             }
 
-            stream.Write(buffer, 0, size);
-            return size;
-        }
-        finally
-        {
-            ArrayPool<byte>.Shared.Return(buffer);
-        }
-    }
-
-    public static int WriteInt16(this Stream stream, short value, bool msByteFirst = false)
-    {
-        Span<byte> span = stackalloc byte[2];
-        if (msByteFirst)
-        {
-            BinaryPrimitives.WriteInt16BigEndian(span, value);
-        }
-        else
-        {
-            BinaryPrimitives.WriteInt16LittleEndian(span, value);
-        }
-        return stream.WriteBytes(span);
-    }
-
-    public static int WriteInt16Array(this Stream stream, ReadOnlySpan<short> values, bool msByteFirst = false)
-    {
-        if (values.Length == 0)
-        {
-            return 0;
-        }
-
-        var size = values.Length * 2;
-
-        if (msByteFirst == !BitConverter.IsLittleEndian)
-        {
-            stream.Write(MemoryMarshal.Cast<short, byte>(values));
-            return size;
-        }
-
-        var buffer = ArrayPool<byte>.Shared.Rent(size);
-        try
-        {
-            var target = MemoryMarshal.Cast<byte, short>(buffer.AsSpan(0, size));
-            for (var i = 0; i < values.Length; i++)
+            var values = new uint[count];
+            var target = values.AsSpan();
+            stream.ReadExactly(MemoryMarshal.AsBytes(target));
+            if (msByteFirst != !BitConverter.IsLittleEndian)
             {
-                target[i] = BinaryPrimitives.ReverseEndianness(values[i]);
+                for (var i = 0; i < target.Length; i++)
+                {
+                    target[i] = BinaryPrimitives.ReverseEndianness(target[i]);
+                }
             }
-
-            stream.Write(buffer, 0, size);
-            return size;
-        }
-        finally
-        {
-            ArrayPool<byte>.Shared.Return(buffer);
-        }
-    }
-
-    public static int WriteUInt32(this Stream stream, uint value, bool msByteFirst = false)
-    {
-        Span<byte> span = stackalloc byte[4];
-        if (msByteFirst)
-        {
-            BinaryPrimitives.WriteUInt32BigEndian(span, value);
-        }
-        else
-        {
-            BinaryPrimitives.WriteUInt32LittleEndian(span, value);
-        }
-        return stream.WriteBytes(span);
-    }
-
-    public static int WriteUInt32Array(this Stream stream, ReadOnlySpan<uint> values, bool msByteFirst = false)
-    {
-        if (values.Length == 0)
-        {
-            return 0;
+            return values;
         }
 
-        var size = values.Length * 4;
-
-        if (msByteFirst == !BitConverter.IsLittleEndian)
+        public int ReadInt32(bool msByteFirst = false)
         {
-            stream.Write(MemoryMarshal.Cast<uint, byte>(values));
-            return size;
+            Span<byte> span = stackalloc byte[4];
+            stream.ReadExactly(span);
+            return msByteFirst ? BinaryPrimitives.ReadInt32BigEndian(span) : BinaryPrimitives.ReadInt32LittleEndian(span);
         }
 
-        var buffer = ArrayPool<byte>.Shared.Rent(size);
-        try
+        public int[] ReadInt32Array(int count, bool msByteFirst = false)
         {
-            var target = MemoryMarshal.Cast<byte, uint>(buffer.AsSpan(0, size));
-            for (var i = 0; i < values.Length; i++)
+            ArgumentOutOfRangeException.ThrowIfNegative(count);
+            if (count == 0)
             {
-                target[i] = BinaryPrimitives.ReverseEndianness(values[i]);
+                return [];
             }
 
-            stream.Write(buffer, 0, size);
-            return size;
-        }
-        finally
-        {
-            ArrayPool<byte>.Shared.Return(buffer);
-        }
-    }
-
-    public static int WriteInt32(this Stream stream, int value, bool msByteFirst = false)
-    {
-        Span<byte> span = stackalloc byte[4];
-        if (msByteFirst)
-        {
-            BinaryPrimitives.WriteInt32BigEndian(span, value);
-        }
-        else
-        {
-            BinaryPrimitives.WriteInt32LittleEndian(span, value);
-        }
-        return stream.WriteBytes(span);
-    }
-
-    public static int WriteInt32Array(this Stream stream, ReadOnlySpan<int> values, bool msByteFirst = false)
-    {
-        if (values.Length == 0)
-        {
-            return 0;
-        }
-
-        var size = values.Length * 4;
-
-        if (msByteFirst == !BitConverter.IsLittleEndian)
-        {
-            stream.Write(MemoryMarshal.Cast<int, byte>(values));
-            return size;
-        }
-
-        var buffer = ArrayPool<byte>.Shared.Rent(size);
-        try
-        {
-            var target = MemoryMarshal.Cast<byte, int>(buffer.AsSpan(0, size));
-            for (var i = 0; i < values.Length; i++)
+            var values = new int[count];
+            var target = values.AsSpan();
+            stream.ReadExactly(MemoryMarshal.AsBytes(target));
+            if (msByteFirst != !BitConverter.IsLittleEndian)
             {
-                target[i] = BinaryPrimitives.ReverseEndianness(values[i]);
+                for (var i = 0; i < target.Length; i++)
+                {
+                    target[i] = BinaryPrimitives.ReverseEndianness(target[i]);
+                }
+            }
+            return values;
+        }
+
+        public string ReadString()
+        {
+            var buffer = ArrayPool<byte>.Shared.Rent(256);
+            try
+            {
+                var size = 0;
+                while (true)
+                {
+                    var b = stream.ReadUInt8();
+                    if (b == 0)
+                    {
+                        break;
+                    }
+
+                    if (size == buffer.Length)
+                    {
+                        var newBuffer = ArrayPool<byte>.Shared.Rent(size * 2);
+                        Buffer.BlockCopy(buffer, 0, newBuffer, 0, size);
+                        ArrayPool<byte>.Shared.Return(buffer);
+                        buffer = newBuffer;
+                    }
+
+                    buffer[size] = b;
+                    size += 1;
+                }
+                return Encoding.UTF8.GetString(buffer, 0, size);
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(buffer);
+            }
+        }
+
+        public bool ReadBool() => stream.ReadUInt8() != 0;
+
+        public int WriteBytes(ReadOnlySpan<byte> buffer)
+        {
+            if (buffer.IsEmpty)
+            {
+                return 0;
             }
 
-            stream.Write(buffer, 0, size);
-            return size;
+            stream.Write(buffer);
+            return buffer.Length;
         }
-        finally
-        {
-            ArrayPool<byte>.Shared.Return(buffer);
-        }
-    }
 
-    public static int WriteString(this Stream stream, string value)
-    {
-        if (value.Length == 0)
+        public int WriteUInt8(byte value)
         {
-            stream.WriteByte(0);
+            stream.WriteByte(value);
             return 1;
         }
 
-        var buffer = ArrayPool<byte>.Shared.Rent(Encoding.UTF8.GetMaxByteCount(value.Length));
-        try
+        public int WriteUInt8Array(ReadOnlySpan<byte> values)
         {
-            var size = Encoding.UTF8.GetBytes(value, buffer);
-            stream.Write(buffer, 0, size);
-            stream.WriteByte(0);
-            return size + 1;
+            if (values.Length == 0)
+            {
+                return 0;
+            }
+
+            stream.Write(values);
+            return values.Length;
         }
-        finally
+
+        public int WriteInt8(sbyte value)
         {
-            ArrayPool<byte>.Shared.Return(buffer);
+            stream.WriteByte((byte)value);
+            return 1;
         }
+
+        public int WriteInt8Array(ReadOnlySpan<sbyte> values)
+        {
+            if (values.Length == 0)
+            {
+                return 0;
+            }
+
+            stream.Write(MemoryMarshal.Cast<sbyte, byte>(values));
+            return values.Length;
+        }
+
+        public int WriteUInt16(ushort value, bool msByteFirst = false)
+        {
+            Span<byte> span = stackalloc byte[2];
+            if (msByteFirst)
+            {
+                BinaryPrimitives.WriteUInt16BigEndian(span, value);
+            }
+            else
+            {
+                BinaryPrimitives.WriteUInt16LittleEndian(span, value);
+            }
+            return stream.WriteBytes(span);
+        }
+
+        public int WriteUInt16Array(ReadOnlySpan<ushort> values, bool msByteFirst = false)
+        {
+            if (values.Length == 0)
+            {
+                return 0;
+            }
+
+            var size = values.Length * 2;
+
+            if (msByteFirst == !BitConverter.IsLittleEndian)
+            {
+                stream.Write(MemoryMarshal.Cast<ushort, byte>(values));
+                return size;
+            }
+
+            var buffer = ArrayPool<byte>.Shared.Rent(size);
+            try
+            {
+                var target = MemoryMarshal.Cast<byte, ushort>(buffer.AsSpan(0, size));
+                for (var i = 0; i < values.Length; i++)
+                {
+                    target[i] = BinaryPrimitives.ReverseEndianness(values[i]);
+                }
+
+                stream.Write(buffer, 0, size);
+                return size;
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(buffer);
+            }
+        }
+
+        public int WriteInt16(short value, bool msByteFirst = false)
+        {
+            Span<byte> span = stackalloc byte[2];
+            if (msByteFirst)
+            {
+                BinaryPrimitives.WriteInt16BigEndian(span, value);
+            }
+            else
+            {
+                BinaryPrimitives.WriteInt16LittleEndian(span, value);
+            }
+            return stream.WriteBytes(span);
+        }
+
+        public int WriteInt16Array(ReadOnlySpan<short> values, bool msByteFirst = false)
+        {
+            if (values.Length == 0)
+            {
+                return 0;
+            }
+
+            var size = values.Length * 2;
+
+            if (msByteFirst == !BitConverter.IsLittleEndian)
+            {
+                stream.Write(MemoryMarshal.Cast<short, byte>(values));
+                return size;
+            }
+
+            var buffer = ArrayPool<byte>.Shared.Rent(size);
+            try
+            {
+                var target = MemoryMarshal.Cast<byte, short>(buffer.AsSpan(0, size));
+                for (var i = 0; i < values.Length; i++)
+                {
+                    target[i] = BinaryPrimitives.ReverseEndianness(values[i]);
+                }
+
+                stream.Write(buffer, 0, size);
+                return size;
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(buffer);
+            }
+        }
+
+        public int WriteUInt32(uint value, bool msByteFirst = false)
+        {
+            Span<byte> span = stackalloc byte[4];
+            if (msByteFirst)
+            {
+                BinaryPrimitives.WriteUInt32BigEndian(span, value);
+            }
+            else
+            {
+                BinaryPrimitives.WriteUInt32LittleEndian(span, value);
+            }
+            return stream.WriteBytes(span);
+        }
+
+        public int WriteUInt32Array(ReadOnlySpan<uint> values, bool msByteFirst = false)
+        {
+            if (values.Length == 0)
+            {
+                return 0;
+            }
+
+            var size = values.Length * 4;
+
+            if (msByteFirst == !BitConverter.IsLittleEndian)
+            {
+                stream.Write(MemoryMarshal.Cast<uint, byte>(values));
+                return size;
+            }
+
+            var buffer = ArrayPool<byte>.Shared.Rent(size);
+            try
+            {
+                var target = MemoryMarshal.Cast<byte, uint>(buffer.AsSpan(0, size));
+                for (var i = 0; i < values.Length; i++)
+                {
+                    target[i] = BinaryPrimitives.ReverseEndianness(values[i]);
+                }
+
+                stream.Write(buffer, 0, size);
+                return size;
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(buffer);
+            }
+        }
+
+        public int WriteInt32(int value, bool msByteFirst = false)
+        {
+            Span<byte> span = stackalloc byte[4];
+            if (msByteFirst)
+            {
+                BinaryPrimitives.WriteInt32BigEndian(span, value);
+            }
+            else
+            {
+                BinaryPrimitives.WriteInt32LittleEndian(span, value);
+            }
+            return stream.WriteBytes(span);
+        }
+
+        public int WriteInt32Array(ReadOnlySpan<int> values, bool msByteFirst = false)
+        {
+            if (values.Length == 0)
+            {
+                return 0;
+            }
+
+            var size = values.Length * 4;
+
+            if (msByteFirst == !BitConverter.IsLittleEndian)
+            {
+                stream.Write(MemoryMarshal.Cast<int, byte>(values));
+                return size;
+            }
+
+            var buffer = ArrayPool<byte>.Shared.Rent(size);
+            try
+            {
+                var target = MemoryMarshal.Cast<byte, int>(buffer.AsSpan(0, size));
+                for (var i = 0; i < values.Length; i++)
+                {
+                    target[i] = BinaryPrimitives.ReverseEndianness(values[i]);
+                }
+
+                stream.Write(buffer, 0, size);
+                return size;
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(buffer);
+            }
+        }
+
+        public int WriteString(string value)
+        {
+            if (value.Length == 0)
+            {
+                stream.WriteByte(0);
+                return 1;
+            }
+
+            var buffer = ArrayPool<byte>.Shared.Rent(Encoding.UTF8.GetMaxByteCount(value.Length));
+            try
+            {
+                var size = Encoding.UTF8.GetBytes(value, buffer);
+                stream.Write(buffer, 0, size);
+                stream.WriteByte(0);
+                return size + 1;
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(buffer);
+            }
+        }
+
+        public int WriteBool(bool value) => stream.WriteUInt8(value ? (byte)1 : (byte)0);
+
+        public int WriteNulls(int size)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(size);
+            if (size == 0)
+            {
+                return 0;
+            }
+
+            if (size <= 64)
+            {
+                Span<byte> span = stackalloc byte[size];
+                span.Clear();
+                stream.Write(span);
+                return size;
+            }
+
+            var buffer = ArrayPool<byte>.Shared.Rent(size);
+            try
+            {
+                Array.Clear(buffer, 0, size);
+                stream.Write(buffer, 0, size);
+                return size;
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(buffer);
+            }
+        }
+
+        public int AlignTo4Bytes() => stream.WriteNulls((int)(3 - (stream.Position + 3) % 4));
     }
-
-    public static int WriteBool(this Stream stream, bool value) => stream.WriteUInt8(value ? (byte)1 : (byte)0);
-
-    public static int WriteNulls(this Stream stream, int size)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(size);
-        if (size == 0)
-        {
-            return 0;
-        }
-
-        if (size <= 64)
-        {
-            Span<byte> span = stackalloc byte[size];
-            span.Clear();
-            stream.Write(span);
-            return size;
-        }
-
-        var buffer = ArrayPool<byte>.Shared.Rent(size);
-        try
-        {
-            Array.Clear(buffer, 0, size);
-            stream.Write(buffer, 0, size);
-            return size;
-        }
-        finally
-        {
-            ArrayPool<byte>.Shared.Return(buffer);
-        }
-    }
-
-    public static int AlignTo4Bytes(this Stream stream) => stream.WriteNulls((int)(3 - (stream.Position + 3) % 4));
 }
