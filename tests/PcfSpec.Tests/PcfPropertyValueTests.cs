@@ -9,7 +9,7 @@ public class PcfPropertyValueTests
         Assert.True(value.IsInt);
         Assert.False(value.IsString);
         Assert.Equal(42, value.AsInt());
-        Assert.Throws<InvalidOperationException>(() => value.AsString());
+        Assert.Throws<InvalidOperationException>(value.AsString);
     }
 
     [Fact]

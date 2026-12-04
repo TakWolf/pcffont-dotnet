@@ -137,7 +137,7 @@ public class PcfPropertiesTests
         var properties = new PcfProperties();
 
         properties.Font = "Bitstream-Charter-Medium-R-Normal--12-120-75-75-P-68-ISO8859-1";
-        var e = Assert.Throws<PcfXlfdException>(() => properties.UpdateByXlfd());
+        var e = Assert.Throws<PcfXlfdException>(properties.UpdateByXlfd);
         Assert.Equal("Must start with '-'.", e.Message);
     }
 
@@ -147,7 +147,7 @@ public class PcfPropertiesTests
         var properties = new PcfProperties();
 
         properties.Font = "-Bitstream-Charter-Medium-R-Normal--12-120-75-75-P-68-ISO8859-1-";
-        var e = Assert.Throws<PcfXlfdException>(() => properties.UpdateByXlfd());
+        var e = Assert.Throws<PcfXlfdException>(properties.UpdateByXlfd);
         Assert.Equal("Must contain 14 XLFD fields.", e.Message);
     }
 
