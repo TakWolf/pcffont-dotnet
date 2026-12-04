@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <AssemblyName>PcfFont</AssemblyName>
+        <IsAotCompatible>true</IsAotCompatible>
 
         <Title>PcfFont</Title>
         <Description>A library for handling Portable Compiled Format (PCF) Fonts</Description>

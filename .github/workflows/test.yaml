@@ -18,5 +18,7 @@ jobs:
           global-json-file: global.json
       - name: Restore dependencies
         run: dotnet restore
+      - name: Build
+        run: dotnet build -p:TreatWarningsAsErrors=true
       - name: Test
         run: dotnet test
