@@ -1,8 +1,9 @@
 using System.Runtime.InteropServices;
 using BdfSpec;
 using FreeTypeSharp;
+using PcfSpec.Tests.TestUtils;
 
-namespace PcfSpec.Tests.Conformance;
+namespace PcfSpec.Tests;
 
 public class DemoFonts
 {
@@ -26,42 +27,7 @@ public class ValidityTests : IClassFixture<DemoFonts>
     }
 
     [Theory]
-    [InlineData("demo-lsbyte-lsbit-p1-u1.pcf")]
-    [InlineData("demo-lsbyte-lsbit-p1-u2.pcf")]
-    [InlineData("demo-lsbyte-lsbit-p1-u4.pcf")]
-    [InlineData("demo-lsbyte-lsbit-p2-u1.pcf")]
-    [InlineData("demo-lsbyte-lsbit-p2-u2.pcf")]
-    [InlineData("demo-lsbyte-lsbit-p2-u4.pcf")]
-    [InlineData("demo-lsbyte-lsbit-p4-u1.pcf")]
-    [InlineData("demo-lsbyte-lsbit-p4-u2.pcf")]
-    [InlineData("demo-lsbyte-lsbit-p4-u4.pcf")]
-    [InlineData("demo-lsbyte-msbit-p1-u1.pcf")]
-    [InlineData("demo-lsbyte-msbit-p1-u2.pcf")]
-    [InlineData("demo-lsbyte-msbit-p1-u4.pcf")]
-    [InlineData("demo-lsbyte-msbit-p2-u1.pcf")]
-    [InlineData("demo-lsbyte-msbit-p2-u2.pcf")]
-    [InlineData("demo-lsbyte-msbit-p2-u4.pcf")]
-    [InlineData("demo-lsbyte-msbit-p4-u1.pcf")]
-    [InlineData("demo-lsbyte-msbit-p4-u2.pcf")]
-    [InlineData("demo-lsbyte-msbit-p4-u4.pcf")]
-    [InlineData("demo-msbyte-lsbit-p1-u1.pcf")]
-    [InlineData("demo-msbyte-lsbit-p1-u2.pcf")]
-    [InlineData("demo-msbyte-lsbit-p1-u4.pcf")]
-    [InlineData("demo-msbyte-lsbit-p2-u1.pcf")]
-    [InlineData("demo-msbyte-lsbit-p2-u2.pcf")]
-    [InlineData("demo-msbyte-lsbit-p2-u4.pcf")]
-    [InlineData("demo-msbyte-lsbit-p4-u1.pcf")]
-    [InlineData("demo-msbyte-lsbit-p4-u2.pcf")]
-    [InlineData("demo-msbyte-lsbit-p4-u4.pcf")]
-    [InlineData("demo-msbyte-msbit-p1-u1.pcf")]
-    [InlineData("demo-msbyte-msbit-p1-u2.pcf")]
-    [InlineData("demo-msbyte-msbit-p1-u4.pcf")]
-    [InlineData("demo-msbyte-msbit-p2-u1.pcf")]
-    [InlineData("demo-msbyte-msbit-p2-u2.pcf")]
-    [InlineData("demo-msbyte-msbit-p2-u4.pcf")]
-    [InlineData("demo-msbyte-msbit-p4-u1.pcf")]
-    [InlineData("demo-msbyte-msbit-p4-u2.pcf")]
-    [InlineData("demo-msbyte-msbit-p4-u4.pcf")]
+    [MemberData(nameof(CommonData.DemoPcfVariantNames), MemberType = typeof(CommonData))]
     public void TestDemo(string fontFileName)
     {
         var bdfFont = _demoFonts.DemoBdf;
