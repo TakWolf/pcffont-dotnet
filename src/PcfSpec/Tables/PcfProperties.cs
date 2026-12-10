@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using PcfSpec.Errors;
@@ -516,7 +517,7 @@ public partial class PcfProperties : IDictionary<string, PcfPropertyValue>, ILis
                 }
                 else
                 {
-                    value = int.Parse(part);
+                    value = int.Parse(part, CultureInfo.InvariantCulture);
                 }
             }
             SetValue(key, value);

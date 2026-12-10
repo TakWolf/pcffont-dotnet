@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace PcfSpec;
 
 public readonly struct PcfPropertyValue : IEquatable<PcfPropertyValue>
@@ -58,5 +60,5 @@ public readonly struct PcfPropertyValue : IEquatable<PcfPropertyValue>
 
     public override int GetHashCode() => IsInt ? HashCode.Combine(1, _intValue) : HashCode.Combine(2, _stringValue);
 
-    public override string ToString() => IsInt ? _intValue.ToString() : _stringValue!;
+    public override string ToString() => IsInt ? _intValue.ToString(CultureInfo.InvariantCulture) : _stringValue!;
 }
