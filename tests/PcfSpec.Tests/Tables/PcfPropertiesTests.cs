@@ -90,7 +90,7 @@ public class PcfPropertiesTests
     {
         var properties = new PcfProperties();
 
-        properties.Font = "-Bitstream-Charter-Medium-R-Normal--12-120-75-75-P-68-ISO8859-1";
+        properties.Font = "-Bitstream-Charter-Medium-R-Normal--12-120-75-75-P-~68-ISO8859-1";
         properties.UpdateByXlfd();
         Assert.Equal("Bitstream", properties.Foundry);
         Assert.Equal("Charter", properties.FamilyName);
@@ -103,7 +103,7 @@ public class PcfPropertiesTests
         Assert.Equal(75, properties.ResolutionX);
         Assert.Equal(75, properties.ResolutionY);
         Assert.Equal("P", properties.Spacing);
-        Assert.Equal(68, properties.AverageWidth);
+        Assert.Equal(-68, properties.AverageWidth);
         Assert.Equal("ISO8859", properties.CharsetRegistry);
         Assert.Equal("1", properties.CharsetEncoding);
     }
