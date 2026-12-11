@@ -5,7 +5,7 @@ namespace PcfSpec.Tests.Tables;
 public class PcfAcceleratorsTests
 {
     [Fact]
-    public void TestRecalculateFlags1()
+    public void TestRecalculateFlagsForDefaultMetrics()
     {
         var accelerators = new PcfAccelerators(
             noOverlap: true,
@@ -22,7 +22,7 @@ public class PcfAcceleratorsTests
     }
 
     [Fact]
-    public void TestRecalculateFlags2()
+    public void TestRecalculateFlagsMarksOverlapAboveMinimumBearing()
     {
         var accelerators = new PcfAccelerators(
             maxOverlap: 5,
@@ -33,7 +33,7 @@ public class PcfAcceleratorsTests
     }
 
     [Fact]
-    public void TestRecalculateFlags3()
+    public void TestRecalculateFlagsMarksNoOverlapForNegativeOverlap()
     {
         var accelerators = new PcfAccelerators(
             maxOverlap: -1,
@@ -44,7 +44,7 @@ public class PcfAcceleratorsTests
     }
 
     [Fact]
-    public void TestRecalculateFlags4()
+    public void TestRecalculateFlagsMarksEqualBoundsAsConstantMetrics()
     {
         var accelerators = new PcfAccelerators(
             fontAscent: 12,
@@ -68,7 +68,7 @@ public class PcfAcceleratorsTests
     }
 
     [Fact]
-    public void TestRecalculateFlags5()
+    public void TestRecalculateFlagsMarksFullCellBoundsAsTerminalFont()
     {
         var accelerators = new PcfAccelerators(
             fontAscent: 8,
@@ -90,7 +90,7 @@ public class PcfAcceleratorsTests
     }
 
     [Fact]
-    public void TestRecalculateFlags6()
+    public void TestRecalculateFlagsClearsConstantWidthForUnequalWidths()
     {
         var accelerators = new PcfAccelerators(
             minBounds: new PcfMetric(characterWidth: 5),
@@ -100,7 +100,7 @@ public class PcfAcceleratorsTests
     }
 
     [Fact]
-    public void TestRecalculateFlags7()
+    public void TestRecalculateFlagsSetsConstantWidthForEqualWidths()
     {
         var accelerators = new PcfAccelerators(
             minBounds: new PcfMetric(characterWidth: 5),
@@ -110,7 +110,7 @@ public class PcfAcceleratorsTests
     }
 
     [Fact]
-    public void TestRecalculateFlags8()
+    public void TestRecalculateFlagsMarksInkInsideFontBounds()
     {
         var accelerators = new PcfAccelerators(
             fontAscent: 12,
@@ -126,7 +126,7 @@ public class PcfAcceleratorsTests
     }
 
     [Fact]
-    public void TestRecalculateFlags9()
+    public void TestRecalculateFlagsMarksInkOutsideForPositiveOverlap()
     {
         var accelerators = new PcfAccelerators(
             maxOverlap: 1,
@@ -137,7 +137,7 @@ public class PcfAcceleratorsTests
     }
 
     [Fact]
-    public void TestRecalculateFlags10()
+    public void TestRecalculateFlagsMarksInkOutsideForExcessAscent()
     {
         var accelerators = new PcfAccelerators(
             fontAscent: 10,
@@ -149,7 +149,7 @@ public class PcfAcceleratorsTests
     }
 
     [Fact]
-    public void TestRecalculateFlags11()
+    public void TestRecalculateFlagsMarksInkOutsideForExcessDescent()
     {
         var accelerators = new PcfAccelerators(
             fontAscent: 10,
@@ -165,7 +165,7 @@ public class PcfAcceleratorsTests
     }
 
     [Fact]
-    public void TestRecalculateFlags12()
+    public void TestRecalculateFlagsMarksInkOutsideForNegativeAscent()
     {
         var accelerators = new PcfAccelerators(
             fontAscent: 10,
@@ -177,7 +177,7 @@ public class PcfAcceleratorsTests
     }
 
     [Fact]
-    public void TestRecalculateFlags13()
+    public void TestRecalculateFlagsClearsConstantMetricsAndTerminalFontForUnequalBounds()
     {
         var accelerators = new PcfAccelerators(
             constantMetrics: true,

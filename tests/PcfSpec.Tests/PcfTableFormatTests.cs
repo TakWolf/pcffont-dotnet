@@ -3,7 +3,7 @@ namespace PcfSpec.Tests;
 public class PcfTableFormatTests
 {
     [Fact]
-    public void TestValue1()
+    public void TestCreateDefaultTableFormat()
     {
         var tableFormat = PcfTableFormat.Create();
         Assert.Equal(PcfTableFormat.Default, tableFormat);
@@ -18,7 +18,7 @@ public class PcfTableFormatTests
     }
 
     [Fact]
-    public void TestValue2()
+    public void TestCreateTableFormatWithCustomFlagsAndAlignment()
     {
         var tableFormat = PcfTableFormat.Create(
             msByteFirst: true,

@@ -19,7 +19,7 @@ public class PcfGlyphTests
     }
 
     [Fact]
-    public void TestCreateMetric1()
+    public void TestCreateMetricsFromBitmapMatchingGlyphDimensions()
     {
         var glyph = new PcfGlyph(
             name: "_",
@@ -55,7 +55,7 @@ public class PcfGlyphTests
     }
 
     [Fact]
-    public void TestCreateMetric2()
+    public void TestCreateMetricsFromBitmapSmallerThanGlyphDimensions()
     {
         var glyph = new PcfGlyph(
             name: "_",
